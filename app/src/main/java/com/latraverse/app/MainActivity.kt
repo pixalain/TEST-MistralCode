@@ -81,7 +81,7 @@ import com.latraverse.app.data.TremplinRepository
 import com.latraverse.app.data.Venue
 import coil.compose.AsyncImage
 import com.latraverse.app.ui.theme.LaTraverseTheme
-import com.latraverse.app.ui.theme.TraverseYellow
+import com.latraverse.app.ui.theme.TraverseAccent
 import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
 
@@ -110,7 +110,6 @@ fun LaTraverseApp() {
 
 @Composable
 fun SplashScreen(onDismiss: () -> Unit) {
-    val dark = androidx.compose.foundation.isSystemInDarkTheme()
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -119,27 +118,18 @@ fun SplashScreen(onDismiss: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(R.drawable.splash_poster),
+                contentDescription = "La Traverse Cléon",
                 modifier = Modifier
-                    .size(240.dp)
-                    .background(
-                        if (dark) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Transparent,
-                        CircleShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                AsyncImage(
-                    model = "https://www.latraverse.org/IMG/logo/logo_traverse_2025_noir.png?1756828759",
-                    contentDescription = "La Traverse",
-                    error = painterResource(R.mipmap.ic_launcher_foreground),
-                    modifier = Modifier.size(200.dp)
-                )
-            }
-            Spacer(Modifier.height(24.dp))
+                    .fillMaxWidth()
+                    .size(320.dp)
+            )
+            Spacer(Modifier.height(32.dp))
             Text(
                 "TOUCHEZ POUR ENTRER",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = TraverseAccent
             )
         }
     }
@@ -250,7 +240,7 @@ fun LaTraverseMainContent() {
                             .padding(16.dp)
                             .size(28.dp),
                         strokeWidth = 3.dp,
-                        color = TraverseYellow
+                        color = TraverseAccent
                     )
                 } else if (tab == 0 && lastUpdate != null) {
                     Text(
@@ -284,7 +274,7 @@ fun LaTraverseMainContent() {
                                 if (favoritesOnly) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (favoritesOnly) TraverseYellow else MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = if (favoritesOnly) TraverseAccent else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     )
@@ -411,7 +401,7 @@ fun ConcertCard(
                 Icon(
                     if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     contentDescription = if (isFavorite) "Retirer des favoris" else "Ajouter aux favoris",
-                    tint = if (isFavorite) TraverseYellow else MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (isFavorite) TraverseAccent else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -561,7 +551,7 @@ fun ActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: Stri
             modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, contentDescription = null, tint = TraverseYellow)
+            Icon(icon, contentDescription = null, tint = TraverseAccent)
             Spacer(Modifier.width(12.dp))
             Text(label, style = MaterialTheme.typography.titleMedium)
         }
@@ -610,7 +600,7 @@ fun TremplinCard(edition: TremplinEdition, onClick: () -> Unit) {
                 Icon(
                     Icons.Filled.EmojiEvents,
                     contentDescription = null,
-                    tint = TraverseYellow,
+                    tint = TraverseAccent,
                     modifier = Modifier.size(22.dp)
                 )
                 Spacer(Modifier.width(8.dp))
@@ -640,7 +630,7 @@ fun TremplinCard(edition: TremplinEdition, onClick: () -> Unit) {
                 Text(
                     "Vainqueur : ${edition.winners.joinToString(" / ")}",
                     style = MaterialTheme.typography.titleMedium,
-                    color = TraverseYellow
+                    color = TraverseAccent
                 )
                 if (edition.eventUrl != null) {
                     Spacer(Modifier.height(6.dp))
@@ -725,7 +715,7 @@ fun TremplinDetailScreen(edition: TremplinEdition, onBack: () -> Unit) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = TraverseYellow
+                        containerColor = TraverseAccent
                     )
                 ) {
                     Row(

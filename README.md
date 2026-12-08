@@ -19,10 +19,10 @@ L'archive complète des concerts passés (537 événements depuis 2006) est int�
 
 ## Charte graphique
 
-L'app reprend la charte du site [latraverse.org](https://www.latraverse.org/) :
-- Fond blanc / noir, accent **jaune #ECB31E**
+L'app reprend les nuances du visuel officiel « La Traverse Cléon » (écran splash) :
+- Verts émeraude **#126E65** / **#73B5AA**, bleu nuit **#2A2746**, sarcelle **#204352**
+- Mode sombre sur fond bleu nuit, accents vert doux
 - Titres en capitales, typographie condensée
-- Logo losange
 
 ## Build
 
