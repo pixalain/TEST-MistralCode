@@ -10,6 +10,6 @@
     <string name="csv_exporte">Fichier CSV généré : %1$s</string>
     <string name="permission_refusee">Permission caméra refusée : le scan est impossible</string>
     <string name="sujet_email">Inventaire matériel informatique - export CSV</string>
-    <string name="corps_email">Bonjour,\n\nVeuillez trouver ci-joint l'inventaire (%1$d codes scannés) au format CSV.\n\nCordialement</string>
-    <string name="choisir_email">Envoyer l'inventaire par e-mail</string>
+    <string name="corps_email">Bonjour,\n\nVeuillez trouver ci-joint l\'inventaire (%1$d codes scannés) au format CSV.\n\nCordialement</string>
+    <string name="choisir_email">Envoyer l\'inventaire par e-mail</string>
 </resources>
