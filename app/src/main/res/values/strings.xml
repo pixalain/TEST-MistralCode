@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inventaire Scanner</string>
+    <string name="compteur">Codes scannés : %1$d</string>
+    <string name="bouton_effacer">Effacer</string>
+    <string name="bouton_csv">CSV</string>
+    <string name="bouton_email">E-mail</string>
+    <string name="supprimer">Supprimer ce code</string>
+    <string name="liste_vide">Aucun code scanné pour le moment</string>
+    <string name="csv_exporte">Fichier CSV généré : %1$s</string>
+    <string name="permission_refusee">Permission caméra refusée : le scan est impossible</string>
+    <string name="sujet_email">Inventaire matériel informatique - export CSV</string>
+    <string name="corps_email">Bonjour,\n\nVeuillez trouver ci-joint l\'inventaire (%1$d codes scannés) au format CSV.\n\nCordialement</string>
+    <string name="choisir_email">Envoyer l\'inventaire par e-mail</string>
+</resources>

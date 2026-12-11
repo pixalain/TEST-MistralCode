@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Tête de la douchette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,18 L74,18 Q82,18 82,26 L82,42 Q82,50 74,50 L34,50 Q26,50 26,42 L26,26 Q26,18 34,18 Z" />
+    <!-- Fenêtre de visée -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M34,26 L74,26 L74,34 L34,34 Z" />
+    <!-- Manche -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,50 L39,80 Q39,87 46,87 L62,87 Q69,87 69,80 L66,50 Z" />
+    <!-- Gâchette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,54 L72,58 L70,64 L64,60 Z" />
+    <!-- Faisceau laser -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF5252"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M40,54 L30,74 M54,54 L54,74 M68,54 L78,74" />
+    <!-- Code-barres -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,78 L33,78 L33,96 L28,96 Z
+                          M36,78 L39,78 L39,96 L36,96 Z
+                          M42,78 L48,78 L48,96 L42,96 Z
+                          M51,78 L54,78 L54,96 L51,96 Z
+                          M57,78 L60,78 L60,96 L57,96 Z
+                          M63,78 L69,78 L69,96 L63,96 Z
+                          M72,78 L74,78 L74,96 L72,96 Z
+                          M77,78 L81,78 L81,96 L77,96 Z" />
+</vector>
