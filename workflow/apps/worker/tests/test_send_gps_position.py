@@ -1,9 +1,59 @@
+import pydantic
 import pytest
 from worker.workflows.send_gps_position import (
+    WebhookRequest,
     build_email,
     check_token,
+    parse_position_payload,
     validate_position,
 )
+
+
+def make_request(body: dict | None, raw_body: str | None = None) -> WebhookRequest:
+    return WebhookRequest(
+        method="POST",
+        path="/",
+        headers={},
+        query_params={},
+        body=body,
+        raw_body=raw_body,
+    )
+
+
+def test_parse_position_payload_from_body() -> None:
+    req = make_request(
+        {"token": "t", "latitude": 48.8566, "longitude": 2.3522, "accuracy": 10.0}
+    )
+    payload = parse_position_payload(req)
+    assert payload.latitude == 48.8566
+    assert payload.longitude == 2.3522
+    assert payload.accuracy == 10.0
+
+
+def test_parse_position_payload_from_raw_body() -> None:
+    req = make_request(
+        None, raw_body='{"token": "t", "latitude": 1.5, "longitude": 2.5}'
+    )
+    payload = parse_position_payload(req)
+    assert payload.latitude == 1.5
+    assert payload.token == "t"
+
+
+def test_parse_position_payload_rejects_non_json_raw_body() -> None:
+    with pytest.raises(ValueError):
+        parse_position_payload(make_request(None, raw_body="not json"))
+
+
+def test_parse_position_payload_rejects_non_object_body() -> None:
+    with pytest.raises(TypeError):
+        parse_position_payload(make_request([1, 2, 3]))
+    with pytest.raises(TypeError):
+        parse_position_payload(make_request(None))
+
+
+def test_parse_position_payload_rejects_missing_fields() -> None:
+    with pytest.raises(pydantic.ValidationError):
+        parse_position_payload(make_request({"token": "t", "latitude": 1.0}))
 
 
 def test_validate_position_accepts_valid_coordinates() -> None:

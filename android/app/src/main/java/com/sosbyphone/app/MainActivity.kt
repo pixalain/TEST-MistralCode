@@ -11,7 +11,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,7 +23,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,16 +62,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private const val WORKFLOW_URL =
-    "https://api.mistral.ai/v1/workflows/send-gps-position/execute"
-
 @Composable
 fun SosByPhoneApp() {
     val context = LocalContext.current
     val settings = remember { SettingsStore(context) }
     val scope = rememberCoroutineScope()
 
-    var apiKey by remember { mutableStateOf("") }
+    var webhookUrl by remember { mutableStateOf("") }
     var token by remember { mutableStateOf("") }
     var loaded by remember { mutableStateOf(false) }
     var position by remember { mutableStateOf<GeoPoint?>(null) }
@@ -82,7 +77,7 @@ fun SosByPhoneApp() {
     var sending by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        apiKey = settings.mistralApiKey.first()
+        webhookUrl = settings.webhookUrl.first()
         token = settings.apiToken.first()
         loaded = true
     }
@@ -110,18 +105,18 @@ fun SosByPhoneApp() {
 
             if (loaded) {
                 OutlinedTextField(
-                    value = apiKey,
-                    onValueChange = { apiKey = it },
-                    label = { Text("Clé API Mistral") },
+                    value = webhookUrl,
+                    onValueChange = { webhookUrl = it },
+                    label = { Text("URL du webhook Studio") },
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = token,
                     onValueChange = { token = it },
-                    label = { Text("Token API (secret partagé)") },
+                    label = { Text("Token (secret partagé)") },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Button(onClick = { scope.launch { settings.save(apiKey, token) } }) {
+                Button(onClick = { scope.launch { settings.save(webhookUrl, token) } }) {
                     Text("Enregistrer les réglages")
                 }
             }
@@ -140,7 +135,7 @@ fun SosByPhoneApp() {
                     if (granted) {
                         scope.launch {
                             fetchLocation(locationClient, context) { p, a -> position = p; accuracy = a }
-                            sendPosition(context, apiKey, token, position, accuracy) { result ->
+                            sendPosition(webhookUrl, token, position, accuracy) { result ->
                                 status = result
                                 sending = false
                             }
@@ -211,15 +206,14 @@ private suspend fun fetchLocation(
 }
 
 private suspend fun sendPosition(
-    context: Context,
-    apiKey: String,
+    webhookUrl: String,
     token: String,
     position: GeoPoint?,
     accuracy: Float?,
     onResult: (String) -> Unit
 ) {
-    if (apiKey.isBlank() || token.isBlank()) {
-        onResult("Renseignez la clé API et le token dans les réglages.")
+    if (webhookUrl.isBlank() || token.isBlank()) {
+        onResult("Renseignez l'URL du webhook et le token dans les réglages.")
         return
     }
     if (position == null) {
@@ -229,24 +223,19 @@ private suspend fun sendPosition(
     val result = withContext(Dispatchers.IO) {
         try {
             val payload = JSONObject().apply {
-                put("input", JSONObject().apply {
-                    put("token", token)
-                    put("latitude", position.latitude)
-                    put("longitude", position.longitude)
-                    put("accuracy", accuracy?.toDouble() ?: JSONObject.NULL)
-                    put("timestamp", Instant.now().toString())
-                })
-                put("wait_for_result", true)
+                put("token", token)
+                put("latitude", position.latitude)
+                put("longitude", position.longitude)
+                put("accuracy", accuracy?.toDouble() ?: JSONObject.NULL)
+                put("timestamp", Instant.now().toString())
             }
             val request = Request.Builder()
-                .url(WORKFLOW_URL)
-                .header("Authorization", "Bearer $apiKey")
+                .url(webhookUrl)
                 .header("Content-Type", "application/json")
                 .post(payload.toString().toRequestBody("application/json".toMediaType()))
                 .build()
             OkHttpClient().newCall(request).execute().use { resp ->
-                val body = resp.body?.string().orEmpty()
-                if (resp.isSuccessful) "✅ Email envoyé." else "❌ Erreur ${resp.code} : $body"
+                if (resp.isSuccessful) "✅ Position envoyée, email en cours d'envoi." else "❌ Erreur ${resp.code}"
             }
         } catch (e: Exception) {
             "❌ Erreur réseau : ${e.message}"
