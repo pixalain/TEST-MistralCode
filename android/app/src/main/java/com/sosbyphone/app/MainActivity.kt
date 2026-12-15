@@ -15,14 +15,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,7 +33,6 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -65,22 +60,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun SosByPhoneApp() {
     val context = LocalContext.current
-    val settings = remember { SettingsStore(context) }
     val scope = rememberCoroutineScope()
 
-    var webhookUrl by remember { mutableStateOf("") }
-    var token by remember { mutableStateOf("") }
-    var loaded by remember { mutableStateOf(false) }
     var position by remember { mutableStateOf<GeoPoint?>(null) }
     var accuracy by remember { mutableStateOf<Float?>(null) }
     var status by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        webhookUrl = settings.webhookUrl.first()
-        token = settings.apiToken.first()
-        loaded = true
-    }
 
     val locationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -97,29 +82,10 @@ fun SosByPhoneApp() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text("SosByPhone", style = MaterialTheme.typography.headlineMedium)
-
-            if (loaded) {
-                OutlinedTextField(
-                    value = webhookUrl,
-                    onValueChange = { webhookUrl = it },
-                    label = { Text("URL du webhook Studio") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                OutlinedTextField(
-                    value = token,
-                    onValueChange = { token = it },
-                    label = { Text("Token (secret partagé)") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Button(onClick = { scope.launch { settings.save(webhookUrl, token) } }) {
-                    Text("Enregistrer les réglages")
-                }
-            }
 
             Button(
                 enabled = !sending,
@@ -135,7 +101,7 @@ fun SosByPhoneApp() {
                     if (granted) {
                         scope.launch {
                             fetchLocation(locationClient, context) { p, a -> position = p; accuracy = a }
-                            sendPosition(webhookUrl, token, position, accuracy) { result ->
+                            sendPosition(position, accuracy) { result ->
                                 status = result
                                 sending = false
                             }
@@ -206,14 +172,12 @@ private suspend fun fetchLocation(
 }
 
 private suspend fun sendPosition(
-    webhookUrl: String,
-    token: String,
     position: GeoPoint?,
     accuracy: Float?,
     onResult: (String) -> Unit
 ) {
-    if (webhookUrl.isBlank() || token.isBlank()) {
-        onResult("Renseignez l'URL du webhook et le token dans les réglages.")
+    if (BuildConfig.WEBHOOK_URL.isBlank() || BuildConfig.API_TOKEN.isBlank()) {
+        onResult("Application mal configurée (webhook/token manquants).")
         return
     }
     if (position == null) {
@@ -223,14 +187,14 @@ private suspend fun sendPosition(
     val result = withContext(Dispatchers.IO) {
         try {
             val payload = JSONObject().apply {
-                put("token", token)
+                put("token", BuildConfig.API_TOKEN)
                 put("latitude", position.latitude)
                 put("longitude", position.longitude)
                 put("accuracy", accuracy?.toDouble() ?: JSONObject.NULL)
                 put("timestamp", Instant.now().toString())
             }
             val request = Request.Builder()
-                .url(webhookUrl)
+                .url(BuildConfig.WEBHOOK_URL)
                 .header("Content-Type", "application/json")
                 .post(payload.toString().toRequestBody("application/json".toMediaType()))
                 .build()

@@ -19,9 +19,23 @@ lien + coordonnées) via le workflow Mistral `send-gps-position`, déclenché pa
 - **CI** : chaque push sur la branche build l'APK (artefact `SosByPhone-debug.apk`)
 - **Local** : ouvrir `android/` dans Android Studio → `Build > Build APK(s)`
 
+## Configuration (une seule fois, côté dépôt GitHub)
+
+L'app n'a **aucun champ de saisie** : l'URL du webhook et le token sont injectés
+ dans l'APK au moment du build CI. Ajoutez deux secrets dans
+ `Settings → Secrets and variables → Actions` du dépôt :
+
+- `SOSBYPHONE_WEBHOOK_URL` : URL du webhook Studio (provider `custom`)
+- `SOSBYPHONE_TOKEN` : valeur du secret workspace `GPS_MAIL_TOKEN`
+
+Pour un build local, créez `android/local.properties` (gitignoré) :
+```
+SOSBYPHONE_WEBHOOK_URL=https://...
+SOSBYPHONE_TOKEN=...
+```
+
 ## Utilisation
 
-1. Ouvrir l'app, saisir l'**URL du webhook Studio** et le **token** (`GPS_MAIL_TOKEN`), enregistrer.
-2. Appuyer sur **« Envoyer ma position par mail »** et autoriser la localisation.
-3. L'app POSTe la position en JSON sur le webhook ; le workflow vérifie le token
+1. Ouvrir l'app et appuyer sur **« Envoyer ma position par mail »** (autoriser la localisation).
+2. L'app POSTe la position en JSON sur le webhook ; le workflow vérifie le token
    et envoie l'email à `GPS_MAIL_RECIPIENT` avec la carte et les coordonnées.

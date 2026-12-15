@@ -29,6 +29,12 @@ jobs:
         with:
           gradle-version: 8.13
 
+      - name: Inject webhook configuration from repository secrets
+        working-directory: android
+        run: |
+          printf 'SOSBYPHONE_WEBHOOK_URL=%s\nSOSBYPHONE_TOKEN=%s\n' \
+            "${{ secrets.SOSBYPHONE_WEBHOOK_URL }}" "${{ secrets.SOSBYPHONE_TOKEN }}" > local.properties
+
       - name: Build debug APK
         working-directory: android
         run: gradle :app:assembleDebug --no-daemon
