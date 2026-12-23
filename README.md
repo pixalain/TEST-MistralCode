@@ -10,6 +10,8 @@ Site e-commerce futuriste et responsive pour une collection fictive de robots do
 - Fiches produits détaillées dans une fenêtre accessible
 - Panier persistant avec quantités, suppression et total dynamique
 - Menu mobile, FAQ, compteurs animés et formulaire avec validation
+- Simulation NØVA OS en HTML `<canvas>` : orbites, particules, interactions pointeur et impulsions
+- Contrôles de pause et de réinitialisation, rendu HiDPI et interruption hors écran
 - Navigation clavier, libellés ARIA et prise en charge de `prefers-reduced-motion`
 
 ## Lancer le site
@@ -30,5 +32,6 @@ Le paiement et l’inscription à la newsletter sont des démonstrations : aucun
 index.html          Structure et contenu de la page
 styles.css          Direction artistique, animations et responsive
 script.js           Catalogue, filtres, panier et interactions
+canvas.js           Simulation NØVA OS interactive en HTML canvas
 assets/             Illustrations SVG et favicon
 ```
