@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez NØVA, la collection de robots domestiques qui nettoie, cuisine, veille et simplifie votre quotidien.">
+  <meta name="theme-color" content="#080d0b">
+  <title>NØVA — Le futur vit chez vous</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+  </svg>
+
+  <div class="announcement">
+    <p><span class="status-dot"></span> Livraison offerte en France métropolitaine</p>
+    <a href="#collection">Découvrir la collection <svg class="icon"><use href="#icon-arrow"/></svg></a>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="NØVA, retour à l’accueil">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12"/><path d="M11 29V11l18 18V11"/></svg>
+        <span class="brand-name">NØVA</span>
+        <span class="brand-division">ROBOTICS</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#collection">Robots</a>
+        <a href="#experience">Écosystème</a>
+        <a href="#avis">Expériences</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <span class="locale">FR · EUR</span>
+        <button class="cart-trigger" id="cart-open" type="button" aria-label="Ouvrir le panier, 0 article" aria-controls="cart-drawer" aria-expanded="false">
+          <svg class="icon"><use href="#icon-bag"/></svg>
+          <span>Panier</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-trigger" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+          <svg class="icon menu-icon"><use href="#icon-menu"/></svg>
+          <svg class="icon close-icon"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="accueil">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="status-dot"></span> Nouvelle génération domestique</p>
+          <h1>Le futur<br><span>vit chez vous.</span></h1>
+          <p class="hero-description">Des robots intuitifs qui nettoient, cuisinent et veillent sur votre maison. Pour que vous puissiez enfin vous consacrer à l’essentiel.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#collection">Explorer les robots <svg class="icon"><use href="#icon-arrow"/></svg></a>
+            <button class="button button-ghost" type="button" data-product="nova">Rencontrer NØVA One <svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-avatars" aria-hidden="true"><span>AL</span><span>MK</span><span>JD</span><span>+</span></div>
+            <div><div class="stars" aria-label="5 étoiles sur 5">★★★★★</div><p>Déjà adopté par 2 000+ foyers</p></div>
+          </div>
+        </div>
+        <div class="hero-visual" data-reveal>
+          <div class="hero-visual-label" aria-hidden="true">NØVA / ONE</div>
+          <img class="hero-robot" src="assets/hero-nova.svg" alt="NØVA One, robot domestique humanoïde blanc aux accents lumineux verts" width="760" height="820">
+          <div class="floating-card floating-card-top">
+            <span class="floating-icon"><svg class="icon"><use href="#icon-spark"/></svg></span>
+            <div><strong>IA contextuelle</strong><span>Elle comprend votre quotidien</span></div>
+          </div>
+          <div class="floating-card floating-card-bottom">
+            <div class="energy-ring"><span>18<small>h</small></span></div>
+            <div><strong>Autonomie étendue</strong><span>Recharge automatique</span></div>
+          </div>
+          <div class="hero-spec" aria-hidden="true"><span>360°</span> PERCEPTION</div>
+        </div>
+      </div>
+      <div class="container hero-bottom" data-reveal>
+        <a class="scroll-cue" href="#collection"><span class="scroll-line"></span> Défiler pour explorer</a>
+        <dl class="hero-stats">
+          <div><dt>18 h</dt><dd>d’autonomie</dd></div>
+          <div><dt>360°</dt><dd>de perception</dd></div>
+          <div><dt>100 %</dt><dd>pensé pour vous</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NETTOYER</span><i>✦</i><span>CUISINER</span><i>✦</i><span>VEILLER</span><i>✦</i><span>ACCOMPAGNER</span><i>✦</i><span>SIMPLIFIER</span><i>✦</i>
+        <span>NETTOYER</span><i>✦</i><span>CUISINER</span><i>✦</i><span>VEILLER</span><i>✦</i><span>ACCOMPAGNER</span><i>✦</i><span>SIMPLIFIER</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section collection" id="collection">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow">01 — La collection</p><h2>Des robots.<br><span>Pas des gadgets.</span></h2></div>
+          <p>Chaque NØVA a une mission, une personnalité et une intelligence conçue pour s’intégrer naturellement à votre quotidien.</p>
+        </div>
+        <div class="collection-toolbar" data-reveal>
+          <div class="filters" role="group" aria-label="Filtrer les robots par catégorie">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Tous <span>06</span></button>
+            <button class="filter" type="button" data-filter="nettoyage" aria-pressed="false">Nettoyage</button>
+            <button class="filter" type="button" data-filter="cuisine" aria-pressed="false">Cuisine</button>
+            <button class="filter" type="button" data-filter="compagnie" aria-pressed="false">Compagnie</button>
+            <button class="filter" type="button" data-filter="securite" aria-pressed="false">Sécurité</button>
+            <button class="filter" type="button" data-filter="jardin" aria-pressed="false">Jardin</button>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite">6 robots</p>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="compagnie" data-product-card="nova" data-reveal>
+            <div class="product-media">
+              <img src="assets/nova-one.svg" alt="Robot humanoïde NØVA One" width="600" height="520" loading="lazy">
+              <span class="product-badge">Best-seller</span>
+              <button class="quick-view" type="button" data-product="nova" aria-label="Découvrir NØVA One"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Compagnie · Humanoïde</p><h3>NØVA One</h3></div><p class="product-price">2 490 €</p></div>
+              <p class="product-description">L’assistant qui anticipe vos besoins et apprend les rituels de la maison.</p>
+              <div class="product-footer"><div class="product-tags"><span>18 h</span><span>IA locale</span></div><button class="text-button" type="button" data-add="nova">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="nettoyage" data-product-card="luma" data-reveal>
+            <div class="product-media">
+              <img src="assets/luma.svg" alt="Robot aspirateur lavage Luma" width="600" height="520" loading="lazy">
+              <span class="product-badge">Nouveau</span>
+              <button class="quick-view" type="button" data-product="luma" aria-label="Découvrir Luma"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Nettoyage · 2 en 1</p><h3>Luma</h3></div><p class="product-price">799 €</p></div>
+              <p class="product-description">Aspiration adaptative et lavage intelligent, jusqu’aux moindres recoins.</p>
+              <div class="product-footer"><div class="product-tags"><span>Laser 360°</span><span>Silencieux</span></div><button class="text-button" type="button" data-add="luma">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="cuisine" data-product-card="milo" data-reveal>
+            <div class="product-media">
+              <img src="assets/milo.svg" alt="Robot culinaire Milo avec son bol de préparation" width="600" height="520" loading="lazy">
+              <span class="product-badge">Édition chef</span>
+              <button class="quick-view" type="button" data-product="milo" aria-label="Découvrir Milo"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Cuisine · Assistant</p><h3>Milo</h3></div><p class="product-price">1 190 €</p></div>
+              <p class="product-description">Votre sous-chef personnel, des courses à la dernière touche d’assaisonnement.</p>
+              <div class="product-footer"><div class="product-tags"><span>800 recettes</span><span>Précision 1 g</span></div><button class="text-button" type="button" data-add="milo">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="securite" data-product-card="orbit" data-reveal>
+            <div class="product-media">
+              <img src="assets/orbit.svg" alt="Robot de surveillance domestique Orbit" width="600" height="520" loading="lazy">
+              <span class="product-badge product-badge-violet">Sérénité</span>
+              <button class="quick-view" type="button" data-product="orbit" aria-label="Découvrir Orbit"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Sécurité · Surveillance</p><h3>Orbit</h3></div><p class="product-price">649 €</p></div>
+              <p class="product-description">Une présence attentive, une vision à 360° et des alertes vraiment utiles.</p>
+              <div class="product-footer"><div class="product-tags"><span>Vision nuit</span><span>Chiffré</span></div><button class="text-button" type="button" data-add="orbit">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="jardin" data-product-card="flora" data-reveal>
+            <div class="product-media">
+              <img src="assets/flora.svg" alt="Robot jardinier d’intérieur Flora entouré de feuilles" width="600" height="520" loading="lazy">
+              <span class="product-badge product-badge-green">Botaniste</span>
+              <button class="quick-view" type="button" data-product="flora" aria-label="Découvrir Flora"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Jardin · Intérieur</p><h3>Flora</h3></div><p class="product-price">890 €</p></div>
+              <p class="product-description">Le jardinier d’intérieur qui connaît chaque plante et chaque goutte d’eau.</p>
+              <div class="product-footer"><div class="product-tags"><span>40 plantes</span><span>Auto-arrosage</span></div><button class="text-button" type="button" data-add="flora">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="nettoyage" data-product-card="pli" data-reveal>
+            <div class="product-media">
+              <img src="assets/pli.svg" alt="Robot plieur de linge Pli avec une chemise pliée" width="600" height="520" loading="lazy">
+              <span class="product-badge product-badge-gold">Gain de temps</span>
+              <button class="quick-view" type="button" data-product="pli" aria-label="Découvrir Pli"><svg class="icon"><use href="#icon-arrow-up"/></svg></button>
+            </div>
+            <div class="product-body">
+              <div class="product-title-row"><div><p class="product-category">Nettoyage · Linge</p><h3>Pli</h3></div><p class="product-price">1 590 €</p></div>
+              <p class="product-description">Il trie, plie et range votre linge avec une précision surprenante.</p>
+              <div class="product-footer"><div class="product-tags"><span>30 pièces/h</span><span>Tri intelligent</span></div><button class="text-button" type="button" data-add="pli">Ajouter <svg class="icon"><use href="#icon-plus"/></svg></button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="container experience-layout">
+        <div class="experience-visual" data-reveal>
+          <img src="assets/smart-home.svg" alt="Maison futuriste connectée avec plusieurs robots NØVA" width="1000" height="760" loading="lazy">
+          <div class="experience-status"><span class="status-dot"></span><div><strong>Maison synchronisée</strong><span>6 appareils · Tout va bien</span></div><svg class="icon"><use href="#icon-check"/></svg></div>
+          <div class="experience-command"><span>« NØVA, mode soirée »</span><div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="experience-copy" data-reveal>
+          <p class="eyebrow">02 — L’écosystème</p>
+          <h2>Une maison qui<br><span>vous comprend.</span></h2>
+          <p class="section-intro">Seuls, vos robots sont utiles. Ensemble, ils deviennent extraordinaires. NØVA OS coordonne chaque geste dans une expérience fluide et privée.</p>
+          <ul class="feature-list">
+            <li><span>01</span><div><h3>Elle anticipe</h3><p>Vos habitudes créent des routines utiles, sans programmation compliquée.</p></div></li>
+            <li><span>02</span><div><h3>Elle respecte votre vie privée</h3><p>Vos données restent chez vous grâce au traitement local et au chiffrement.</p></div></li>
+            <li><span>03</span><div><h3>Elle évolue avec vous</h3><p>De nouvelles compétences arrivent régulièrement, simplement et gratuitement.</p></div></li>
+          </ul>
+          <a class="text-link" href="#collection">Composer mon écosystème <svg class="icon"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="NØVA en chiffres">
+      <div class="container metrics-grid" data-reveal>
+        <div><strong data-counter="18" data-suffix=" h">18 h</strong><span>d’autonomie moyenne</span></div>
+        <div><strong data-counter="360" data-suffix="°">360°</strong><span>de perception spatiale</span></div>
+        <div><strong data-counter="6" data-suffix="">6</strong><span>experts à la maison</span></div>
+        <div><strong data-counter="24" data-suffix="/7">24/7</strong><span>à votre écoute</span></div>
+      </div>
+    </section>
+
+    <section class="section stories" id="avis">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow">03 — Expériences</p><h2>Ils ont gagné<br><span>du temps pour eux.</span></h2></div>
+          <p>Des foyers plus sereins, des journées plus légères. Découvrez ce que NØVA change vraiment au quotidien.</p>
+        </div>
+        <div class="story-grid">
+          <figure class="story-card" data-reveal>
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« NØVA One a trouvé sa place en trois jours. Le matin, elle prépare la maison pendant que je prépare le café. C’est subtil, et ça change tout. »</blockquote>
+            <figcaption><span class="story-avatar">AL</span><div><strong>Alice L.</strong><span>Lyon · NØVA One + Luma</span></div><span class="verified"><svg class="icon"><use href="#icon-check"/></svg> Vérifié</span></figcaption>
+          </figure>
+          <figure class="story-card story-card-featured" data-reveal>
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Milo ne cuisine pas à ma place : il cuisine avec moi. Les recettes sont justes, les gestes précis, et je redécouvre le plaisir de recevoir. »</blockquote>
+            <figcaption><span class="story-avatar">MK</span><div><strong>Mehdi K.</strong><span>Bordeaux · Milo</span></div><span class="verified"><svg class="icon"><use href="#icon-check"/></svg> Vérifié</span></figcaption>
+          </figure>
+          <figure class="story-card" data-reveal>
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Avec Orbit, je pars l’esprit léger. Les alertes sont pertinentes et surtout, je sais que les images ne quittent pas la maison. »</blockquote>
+            <figcaption><span class="story-avatar">JD</span><div><strong>Julie D.</strong><span>Nantes · Orbit + Flora</span></div><span class="verified"><svg class="icon"><use href="#icon-check"/></svg> Vérifié</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-heading" data-reveal>
+          <p class="eyebrow">04 — Questions fréquentes</p>
+          <h2>Avant de<br><span>faire connaissance.</span></h2>
+          <p>Tout ce qu’il faut savoir avant d’accueillir votre premier NØVA.</p>
+          <a class="text-link" href="mailto:bonjour@nova-robotics.fr">Parler à un humain <svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details open><summary>Les robots sont-ils difficiles à installer ?<span class="faq-icon"><svg class="icon"><use href="#icon-plus"/></svg></span></summary><p>Non. L’application NØVA vous guide pièce par pièce en moins de quinze minutes. La majorité des robots sont opérationnels dès leur sortie de carton.</p></details>
+          <details><summary>Mes données personnelles sont-elles protégées ?<span class="faq-icon"><svg class="icon"><use href="#icon-plus"/></svg></span></summary><p>Oui. Le traitement essentiel fonctionne localement. Vos données sont chiffrées, vous pouvez les exporter ou les supprimer à tout moment depuis l’application.</p></details>
+          <details><summary>Puis-je essayer un robot avant de l’acheter ?<span class="faq-icon"><svg class="icon"><use href="#icon-plus"/></svg></span></summary><p>Chaque commande inclut une période d’essai de 30 jours. Si NØVA ne correspond pas à votre quotidien, le retour est gratuit.</p></details>
+          <details><summary>Les robots fonctionnent-ils sans internet ?<span class="faq-icon"><svg class="icon"><use href="#icon-plus"/></svg></span></summary><p>Les fonctions essentielles restent disponibles hors ligne. Une connexion est seulement nécessaire pour les mises à jour et certaines routines avancées.</p></details>
+          <details><summary>Quelle garantie est incluse ?<span class="faq-icon"><svg class="icon"><use href="#icon-plus"/></svg></span></summary><p>Tous nos robots sont garantis deux ans, pièces et main-d’œuvre. Une assistance spécialisée est disponible sept jours sur sept.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-inner" data-reveal>
+          <div class="newsletter-copy"><p class="eyebrow">Le futur dans votre boîte mail</p><h2>Restez dans la boucle.</h2><p>Nouveautés, conseils et petites révolutions domestiques. Une fois par mois, pas plus.</p></div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
+            <div class="newsletter-input-row"><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required><button class="button button-dark" type="submit">Je m’inscris <svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+            <p class="form-message" id="newsletter-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand" href="#accueil"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12"/><path d="M11 29V11l18 18V11"/></svg><span class="brand-name">NØVA</span></a><p>Moins de tâches.<br>Plus de vie.</p><span class="footer-status"><span class="status-dot"></span> Tous les systèmes sont opérationnels</span></div>
+      <div class="footer-column"><h3>Collection</h3><a href="#collection">NØVA One</a><a href="#collection">Luma</a><a href="#collection">Milo</a><a href="#collection">Tous les robots</a></div>
+      <div class="footer-column"><h3>Maison NØVA</h3><a href="#experience">Notre écosystème</a><a href="#avis">Expériences</a><a href="#faq">Assistance</a><a href="mailto:bonjour@nova-robotics.fr">Nous contacter</a></div>
+      <div class="footer-column"><h3>Ressources</h3><a href="#newsletter">Newsletter</a><a href="#faq">Guide de démarrage</a><a href="#faq">Livraison & retours</a><a href="#faq">Garantie</a></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year"></span> NØVA Robotics. Site concept de démonstration.</p><div><a href="#faq">Confidentialité</a><a href="#faq">Conditions</a><a href="#faq">Cookies</a></div><a class="back-to-top" href="#accueil">Retour en haut <svg class="icon"><use href="#icon-arrow-up"/></svg></a></div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-title" inert>
+    <div class="drawer-header"><div><p class="eyebrow">Votre sélection</p><h2 id="cart-title">Panier <span id="cart-title-count">(0)</span></h2></div><button class="icon-button" id="cart-close" type="button" aria-label="Fermer le panier"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+    <div class="cart-content">
+      <div class="cart-empty" id="cart-empty"><span class="empty-icon"><svg class="icon"><use href="#icon-bag"/></svg></span><h3>Votre futur commence ici.</h3><p>Votre panier est vide. Découvrez le robot qui va simplifier votre quotidien.</p><button class="button button-primary" id="cart-explore" type="button">Découvrir la collection <svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-summary" id="cart-summary" hidden><div class="cart-subtotal"><span>Sous-total</span><strong id="cart-subtotal">0 €</strong></div><p>Livraison offerte · Taxes incluses</p><button class="button button-primary button-full" id="checkout-button" type="button">Finaliser ma commande <svg class="icon"><use href="#icon-arrow"/></svg></button><button class="text-button cart-continue" id="cart-continue" type="button">Continuer mes achats</button><small>Paiement de démonstration — aucun débit ne sera effectué.</small></div>
+  </aside>
+
+  <dialog class="product-modal" id="product-modal" aria-labelledby="modal-title">
+    <button class="icon-button modal-close" id="modal-close" type="button" aria-label="Fermer la fiche produit"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div class="modal-grid">
+      <div class="modal-media"><img id="modal-image" src="assets/nova-one.svg" alt="" width="600" height="520"><span class="product-badge" id="modal-badge"></span></div>
+      <div class="modal-content"><p class="eyebrow" id="modal-category"></p><h2 id="modal-title"></h2><p class="modal-tagline" id="modal-tagline"></p><p class="modal-description" id="modal-description"></p><ul class="modal-features" id="modal-features"></ul><div class="modal-purchase"><div><span>À partir de</span><strong id="modal-price"></strong></div><button class="button button-primary" id="modal-add" type="button">Ajouter au panier <svg class="icon"><use href="#icon-bag"/></svg></button></div><p class="modal-note"><svg class="icon"><use href="#icon-check"/></svg> Essai 30 jours · Livraison offerte · Garantie 2 ans</p></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span class="toast-icon"><svg class="icon"><use href="#icon-check"/></svg></span><span id="toast-message"></span></div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <defs>
+    <linearGradient id="pli-bg" x1="60" y1="40" x2="540" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#2B2518"/><stop offset="1" stop-color="#12100A"/></linearGradient>
+    <linearGradient id="pli-metal" x1="200" y1="100" x2="410" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFCF0"/><stop offset=".5" stop-color="#DED8C4"/><stop offset="1" stop-color="#8B8570"/></linearGradient>
+    <linearGradient id="pli-cloth" x1="240" y1="330" x2="380" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE69A"/><stop offset="1" stop-color="#D99A37"/></linearGradient>
+    <radialGradient id="pli-glow"><stop stop-color="#FBBF24" stop-opacity=".2"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+    <pattern id="pli-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#FBBF24" stroke-opacity=".05"/></pattern>
+    <filter id="pli-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="600" height="520" rx="34" fill="url(#pli-bg)"/><rect width="600" height="520" rx="34" fill="url(#pli-grid)"/>
+  <ellipse cx="300" cy="280" rx="260" ry="230" fill="url(#pli-glow)"/>
+  <ellipse cx="300" cy="448" rx="180" ry="22" fill="#000" fill-opacity=".5"/>
+  <g filter="url(#pli-shadow)">
+    <path d="M230 300C230 272 252 250 280 250H320C348 250 370 272 370 300V376C370 404 348 426 320 426H280C252 426 230 404 230 376V300Z" fill="url(#pli-metal)"/>
+    <rect x="256" y="282" width="88" height="82" rx="26" fill="#211C11"/>
+    <path d="M300 296L322 322L300 348L278 322L300 296Z" fill="#FBBF24"/>
+    <path d="M238 296C202 292 176 314 166 348L150 408C146 430 162 448 184 452C206 456 224 440 228 418L252 340L238 296Z" fill="url(#pli-metal)"/>
+    <path d="M362 296C398 292 424 314 434 348L450 408C454 430 438 448 416 452C394 456 376 440 372 418L348 340L362 296Z" fill="url(#pli-metal)"/>
+    <circle cx="208" cy="326" r="30" fill="#2A2415"/><circle cx="392" cy="326" r="30" fill="#2A2415"/>
+    <circle cx="208" cy="326" r="12" fill="#FBBF24"/><circle cx="392" cy="326" r="12" fill="#FBBF24"/>
+    <path d="M150 408L132 440C124 456 136 474 154 474H204L228 418L150 408ZM450 408L468 440C476 456 464 474 446 474H396L372 418L450 408Z" fill="url(#pli-metal)"/>
+    <path d="M254 250V210C254 176 274 150 300 150C326 150 346 176 346 210V250" fill="url(#pli-metal)"/>
+    <rect x="238" y="112" width="124" height="88" rx="34" fill="url(#pli-metal)"/>
+    <rect x="258" y="132" width="84" height="48" rx="20" fill="#211C11"/>
+    <circle cx="282" cy="156" r="8" fill="#FBBF24"/><circle cx="318" cy="156" r="8" fill="#FBBF24"/>
+    <path d="M284 200H316" stroke="#8B8570" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M190 424H410L388 466H212L190 424Z" fill="#5E5540"/>
+  <path d="M218 412L252 382H348L382 412V444H218V412Z" fill="url(#pli-cloth)"/>
+  <path d="M252 382L300 412L348 382M300 412V444" stroke="#FFF3C4" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M132 440L180 452M468 440L420 452" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+</svg>

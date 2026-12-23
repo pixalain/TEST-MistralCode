@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <defs>
+    <linearGradient id="flora-bg" x1="60" y1="40" x2="540" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#17291F"/><stop offset="1" stop-color="#0A110D"/></linearGradient>
+    <linearGradient id="flora-metal" x1="210" y1="120" x2="400" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#F4FAF1"/><stop offset=".5" stop-color="#C5D3C1"/><stop offset="1" stop-color="#71836E"/></linearGradient>
+    <linearGradient id="flora-leaf" x1="280" y1="80" x2="360" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#D9FF8F"/><stop offset="1" stop-color="#4E9B61"/></linearGradient>
+    <radialGradient id="flora-glow"><stop stop-color="#7DEDA0" stop-opacity=".2"/><stop offset="1" stop-color="#7DEDA0" stop-opacity="0"/></radialGradient>
+    <pattern id="flora-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#7DEDA0" stroke-opacity=".05"/></pattern>
+    <filter id="flora-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="600" height="520" rx="34" fill="url(#flora-bg)"/><rect width="600" height="520" rx="34" fill="url(#flora-grid)"/>
+  <ellipse cx="300" cy="280" rx="250" ry="230" fill="url(#flora-glow)"/>
+  <circle cx="300" cy="270" r="190" stroke="#7DEDA0" stroke-opacity=".13" stroke-dasharray="4 10"/>
+  <ellipse cx="300" cy="446" rx="150" ry="22" fill="#000" fill-opacity=".5"/>
+  <g filter="url(#flora-shadow)">
+    <path d="M254 354L246 430H288L300 354H254ZM346 354L312 430H354L346 354Z" fill="url(#flora-metal)"/>
+    <rect x="238" y="424" width="58" height="24" rx="12" fill="#111B14"/><rect x="304" y="424" width="58" height="24" rx="12" fill="#111B14"/>
+    <path d="M214 232C214 204 238 180 266 180H334C362 180 386 204 386 232L372 356C370 382 348 402 322 402H278C252 402 230 382 228 356L214 232Z" fill="url(#flora-metal)"/>
+    <path d="M248 232C248 218 260 206 274 206H326C340 206 352 218 352 232L344 338C343 356 328 370 310 370H290C272 370 257 356 256 338L248 232Z" fill="#142019"/>
+    <path d="M300 232C278 232 260 250 260 272C260 294 278 312 300 312C322 312 340 294 340 272C340 250 322 232 300 232Z" stroke="#7DEDA0" stroke-width="3"/>
+    <path d="M300 294V254M300 272C282 272 274 262 274 250C288 250 300 258 300 272ZM300 282C318 282 326 272 326 260C312 260 300 268 300 282Z" stroke="#7DEDA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M224 224C194 232 182 260 178 290L168 350C164 374 180 394 204 396C228 398 244 380 246 356L254 270L224 224Z" fill="url(#flora-metal)"/>
+    <path d="M376 224C406 232 418 260 422 290L432 350C436 374 420 394 396 396C372 398 356 380 354 356L346 270L376 224Z" fill="url(#flora-metal)"/>
+    <circle cx="206" cy="254" r="30" fill="#1B2A20"/><circle cx="394" cy="254" r="30" fill="#1B2A20"/>
+    <circle cx="206" cy="254" r="12" fill="#7DEDA0"/><circle cx="394" cy="254" r="12" fill="#7DEDA0"/>
+    <rect x="282" y="150" width="36" height="42" rx="14" fill="#1B2A20"/>
+    <path d="M220 112C220 76 250 46 286 46H314C350 46 380 76 380 112V154C380 190 350 220 314 220H286C250 220 220 190 220 154V112Z" fill="url(#flora-metal)"/>
+    <path d="M242 116C242 92 262 72 286 72H314C338 72 358 92 358 116V150C358 174 338 194 314 194H286C262 194 242 174 242 150V116Z" fill="#142019"/>
+    <rect x="266" y="122" width="22" height="12" rx="6" fill="#7DEDA0"/><rect x="312" y="122" width="22" height="12" rx="6" fill="#7DEDA0"/>
+    <path d="M282 162C292 168 308 168 318 162" stroke="#7DEDA0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M300 180V96" stroke="#6FAF77" stroke-width="7" stroke-linecap="round"/>
+  <path d="M300 142C260 142 238 118 238 82C278 82 300 104 300 142Z" fill="url(#flora-leaf)"/>
+  <path d="M300 118C340 118 362 94 362 58C322 58 300 80 300 118Z" fill="url(#flora-leaf)"/>
+  <path d="M300 176C266 176 248 158 248 130C280 130 300 148 300 176Z" fill="url(#flora-leaf)"/>
+  <path d="M168 396C146 388 128 394 122 410C116 426 128 442 146 444L204 396H168ZM432 396C454 388 472 394 478 410C484 426 472 442 454 444L396 396H432Z" fill="url(#flora-metal)"/>
+</svg>

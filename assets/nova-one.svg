@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <defs>
+    <linearGradient id="nova-bg" x1="80" y1="40" x2="520" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#1B2924"/><stop offset="1" stop-color="#0B100F"/></linearGradient>
+    <linearGradient id="nova-metal" x1="220" y1="90" x2="390" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#F7FAF7"/><stop offset=".5" stop-color="#C8D2CC"/><stop offset="1" stop-color="#77857E"/></linearGradient>
+    <linearGradient id="nova-screen" x1="300" y1="130" x2="300" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#26342F"/><stop offset="1" stop-color="#080C0B"/></linearGradient>
+    <radialGradient id="nova-glow"><stop stop-color="#C6FF4A" stop-opacity=".25"/><stop offset="1" stop-color="#C6FF4A" stop-opacity="0"/></radialGradient>
+    <pattern id="nova-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#C6FF4A" stroke-opacity=".05"/></pattern>
+    <filter id="nova-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="600" height="520" rx="34" fill="url(#nova-bg)"/>
+  <rect width="600" height="520" rx="34" fill="url(#nova-grid)"/>
+  <ellipse cx="300" cy="270" rx="250" ry="240" fill="url(#nova-glow)"/>
+  <circle cx="300" cy="264" r="190" stroke="#C6FF4A" stroke-opacity=".14" stroke-dasharray="4 10"/>
+  <ellipse cx="300" cy="446" rx="132" ry="20" fill="#000" fill-opacity=".5"/>
+  <g filter="url(#nova-shadow)">
+    <path d="M262 350L254 424H292L300 350H262ZM338 350L308 424H346L338 350Z" fill="url(#nova-metal)"/>
+    <rect x="246" y="418" width="54" height="24" rx="12" fill="#111916"/>
+    <rect x="300" y="418" width="54" height="24" rx="12" fill="#111916"/>
+    <path d="M224 228C224 204 244 184 268 184H332C356 184 376 204 376 228L364 356C362 380 342 398 318 398H282C258 398 238 380 236 356L224 228Z" fill="url(#nova-metal)"/>
+    <path d="M250 230C250 218 260 208 272 208H328C340 208 350 218 350 230L342 338C341 354 328 366 312 366H288C272 366 259 354 258 338L250 230Z" fill="url(#nova-screen)"/>
+    <path d="M300 244L326 270L300 296L274 270L300 244Z" fill="#C6FF4A"/>
+    <circle cx="300" cy="270" r="42" stroke="#C6FF4A" stroke-opacity=".35" stroke-dasharray="3 7"/>
+    <path d="M278 326H322" stroke="#C6FF4A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M230 220C202 226 190 250 186 278L174 354C172 374 186 390 206 392C226 394 240 378 242 358L254 268L230 220Z" fill="url(#nova-metal)"/>
+    <path d="M370 220C398 226 410 250 414 278L426 354C428 374 414 390 394 392C374 394 360 378 358 358L346 268L370 220Z" fill="url(#nova-metal)"/>
+    <circle cx="214" cy="248" r="28" fill="#15201C"/><circle cx="386" cy="248" r="28" fill="#15201C"/>
+    <circle cx="214" cy="248" r="12" fill="#C6FF4A"/><circle cx="386" cy="248" r="12" fill="#C6FF4A"/>
+    <rect x="282" y="154" width="36" height="42" rx="14" fill="#1A2521"/>
+    <path d="M220 112C220 76 250 46 286 46H314C350 46 380 76 380 112V154C380 190 350 220 314 220H286C250 220 220 190 220 154V112Z" fill="url(#nova-metal)"/>
+    <path d="M240 116C240 92 260 72 284 72H316C340 72 360 92 360 116V150C360 174 340 194 316 194H284C260 194 240 174 240 150V116Z" fill="url(#nova-screen)"/>
+    <rect x="266" y="120" width="22" height="12" rx="6" fill="#C6FF4A"/><rect x="312" y="120" width="22" height="12" rx="6" fill="#C6FF4A"/>
+    <path d="M284 162C294 168 306 168 316 162" stroke="#C6FF4A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M300 46V26" stroke="#9AA9A1" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="20" r="8" fill="#C6FF4A"/>
+  </g>
+  <path d="M86 104H122M104 86V122M478 386H514M496 368V404" stroke="#C6FF4A" stroke-opacity=".5" stroke-linecap="round"/>
+</svg>

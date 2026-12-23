@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <defs>
+    <linearGradient id="milo-bg" x1="70" y1="40" x2="530" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#2A1E24"/><stop offset="1" stop-color="#100B0E"/></linearGradient>
+    <linearGradient id="milo-metal" x1="220" y1="90" x2="390" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8F2"/><stop offset=".5" stop-color="#D9C8C0"/><stop offset="1" stop-color="#8C7472"/></linearGradient>
+    <linearGradient id="milo-dark" x1="300" y1="140" x2="300" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#3B2B31"/><stop offset="1" stop-color="#120D10"/></linearGradient>
+    <radialGradient id="milo-glow"><stop stop-color="#FF8A65" stop-opacity=".22"/><stop offset="1" stop-color="#FF8A65" stop-opacity="0"/></radialGradient>
+    <pattern id="milo-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#FF8A65" stroke-opacity=".05"/></pattern>
+    <filter id="milo-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="600" height="520" rx="34" fill="url(#milo-bg)"/><rect width="600" height="520" rx="34" fill="url(#milo-grid)"/>
+  <ellipse cx="300" cy="280" rx="250" ry="230" fill="url(#milo-glow)"/>
+  <circle cx="300" cy="270" r="188" stroke="#FF8A65" stroke-opacity=".14" stroke-dasharray="4 10"/>
+  <ellipse cx="300" cy="446" rx="150" ry="22" fill="#000" fill-opacity=".5"/>
+  <g filter="url(#milo-shadow)">
+    <path d="M250 356L244 430H288L300 356H250ZM350 356L312 430H356L350 356Z" fill="url(#milo-metal)"/>
+    <rect x="236" y="424" width="60" height="24" rx="12" fill="#1B1215"/><rect x="304" y="424" width="60" height="24" rx="12" fill="#1B1215"/>
+    <path d="M218 226C218 200 240 178 266 178H334C360 178 382 200 382 226L368 358C366 384 344 404 318 404H282C256 404 234 384 232 358L218 226Z" fill="url(#milo-metal)"/>
+    <rect x="254" y="216" width="92" height="116" rx="34" fill="url(#milo-dark)"/>
+    <circle cx="300" cy="270" r="34" stroke="#FF8A65" stroke-width="3"/>
+    <path d="M300 246V270L318 280" stroke="#FF8A65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M272 350H328" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
+    <path d="M228 220C196 230 184 258 180 288L168 348C164 372 180 392 204 394C228 396 244 378 246 354L254 266L228 220Z" fill="url(#milo-metal)"/>
+    <path d="M372 220C404 230 416 258 420 288L432 348C436 372 420 392 396 394C372 396 356 378 354 354L346 266L372 220Z" fill="url(#milo-metal)"/>
+    <circle cx="210" cy="250" r="30" fill="#2A1C21"/><circle cx="390" cy="250" r="30" fill="#2A1C21"/>
+    <circle cx="210" cy="250" r="12" fill="#FF8A65"/><circle cx="390" cy="250" r="12" fill="#FF8A65"/>
+    <path d="M168 348C150 340 132 344 124 360C116 376 126 396 144 400L204 394L168 348Z" fill="url(#milo-metal)"/>
+    <path d="M432 348C450 340 468 344 476 360C484 376 474 396 456 400L396 394L432 348Z" fill="url(#milo-metal)"/>
+    <rect x="282" y="146" width="36" height="44" rx="14" fill="#2A1C21"/>
+    <path d="M218 110C218 74 248 44 284 44H316C352 44 382 74 382 110V152C382 188 352 218 316 218H284C248 218 218 188 218 152V110Z" fill="url(#milo-metal)"/>
+    <path d="M240 114C240 90 260 70 284 70H316C340 70 360 90 360 114V148C360 172 340 192 316 192H284C260 192 240 172 240 148V114Z" fill="url(#milo-dark)"/>
+    <circle cx="276" cy="126" r="10" fill="#FF8A65"/><circle cx="324" cy="126" r="10" fill="#FF8A65"/>
+    <path d="M278 160H322" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
+    <path d="M250 44C250 24 264 10 284 10H316C336 10 350 24 350 44" fill="url(#milo-metal)"/>
+  </g>
+  <path d="M202 424H398L378 462H222L202 424Z" fill="#D9C8C0"/>
+  <ellipse cx="300" cy="424" rx="98" ry="24" fill="#F4E8E0"/>
+  <ellipse cx="300" cy="424" rx="72" ry="15" fill="#7A3E2D"/>
+  <path d="M270 400C250 380 270 366 258 346M300 400C280 380 300 366 288 346M330 400C310 380 330 366 318 346" stroke="#FF8A65" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+</svg>
