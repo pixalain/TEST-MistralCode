@@ -2,6 +2,7 @@ package com.pixalain.house3d.mesh
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -110,6 +111,43 @@ class MeshBuilderTest {
         assertEquals(1, newResult.capturedFrames)
         assertEquals(4, newResult.totalVertices)
         assertEquals(2, newResult.totalTriangles)
+    }
+
+    @Test
+    fun restoreRebuildsWeldingAndTriangleDeduplication() {
+        val original = MeshBuilder()
+        original.addFrame(planarFrame(), samplingStride = 1)
+        val restored = MeshBuilder()
+        restored.restore(original.snapshot())
+        val result = restored.addFrame(planarFrame(), samplingStride = 1)
+
+        assertEquals(0, result.addedVertices)
+        assertEquals(0, result.addedTriangles)
+        assertEquals(4, result.totalVertices)
+        assertEquals(2, result.totalTriangles)
+        assertEquals(2, result.capturedFrames)
+    }
+
+    @Test
+    fun invalidRestoreDoesNotClearTheCurrentMesh() {
+        val builder = MeshBuilder()
+        builder.addFrame(planarFrame(), samplingStride = 1)
+        val before = builder.snapshot()
+        val invalid = MeshSnapshot(
+            vertices = floatArrayOf(0f, 0f, 0f),
+            triangles = intArrayOf(0, 1, 2),
+            frameCount = 9
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            builder.restore(invalid)
+        }
+        val after = builder.snapshot()
+        assertEquals(before.vertexCount, after.vertexCount)
+        assertEquals(before.triangleCount, after.triangleCount)
+        assertEquals(before.frameCount, after.frameCount)
+        assertArrayEquals(before.vertices, after.vertices, 0f)
+        assertArrayEquals(before.triangles, after.triangles)
     }
 
     private fun planarFrame(

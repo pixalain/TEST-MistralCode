@@ -11,8 +11,12 @@ HOUSE3D est une application Android expérimentale qui capture une maison ou une
 - Assemblage des frames par soudage spatial des sommets et suppression des triangles dupliqués.
 - Rejet des arêtes trop longues et des sauts de profondeur pour limiter les triangles entre surfaces différentes.
 - Export STL binaire à la demande dans le dossier choisi avec le sélecteur de fichiers Android.
+- Partage du STL vers une autre application avec une autorisation URI temporaire via `FileProvider`.
+- Sauvegarde locale automatique toutes les 10 secondes, à l’arrêt et à la mise en pause, avec restauration au lancement.
+- Format de sauvegarde versionné, écriture atomique et validation des fichiers avant restauration.
 - Coordonnées STL exprimées en millimètres et normales recalculées.
 - Traitement local : l’application ne demande pas de permission réseau et n’envoie pas les scans à un serveur.
+- Stockage privé exclu de la sauvegarde cloud Android ; les scans ne sont transmis que lors d’un export ou partage explicite.
 
 ## Compatibilité
 
@@ -58,9 +62,12 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 4. Appuyer sur **Numériser**.
 5. Déplacer lentement le téléphone à hauteur normale tout en couvrant les murs, le sol et les objets sous plusieurs angles. Un déplacement modéré aide ARCore à estimer la profondeur sur les appareils sans capteur ToF.
 6. Appuyer sur **Arrêter** lorsque la couverture est suffisante.
-7. Appuyer sur **Exporter STL**, choisir un nom et une destination, puis importer le fichier dans Blender, MeshLab, Fusion ou un autre logiciel compatible STL.
+7. Appuyer sur **Exporter**, choisir un nom et une destination, puis importer le fichier dans Blender, MeshLab, Fusion ou un autre logiciel compatible STL.
+8. Pour envoyer le maillage vers une autre application, appuyer sur **Partager** et choisir la destination dans la feuille de partage Android.
 
-Le bouton **Effacer** supprime le scan courant après confirmation.
+Le scan est sauvegardé dans le stockage privé de l’application toutes les 10 secondes pendant la capture, puis à l’arrêt et à la mise en pause. Il est restauré automatiquement au prochain lancement. Les fichiers STL temporaires destinés au partage sont supprimés après sept jours.
+
+Le bouton **Effacer** supprime le scan courant et sa sauvegarde locale après confirmation.
 
 ## Import dans un logiciel 3D
 
@@ -82,11 +89,13 @@ Le maillage produit est destiné à la visualisation, à la retopologie et à l�
 ```text
 app/src/main/java/com/pixalain/house3d/
 ├── MainActivity.kt                 Interface et cycle de vie
-├── mesh/                           Rétroprojection, assemblage et export STL
+├── mesh/                           Maillage, sauvegarde locale et export STL
 ├── rendering/                      Flux caméra OpenGL et nuage de points
 └── scanner/                        Session ARCore et lecture des profondeurs
 
 app/src/test/java/com/pixalain/house3d/mesh/
 ├── MeshBuilderTest.kt
+├── MeshCodecTest.kt
+├── MeshStoreTest.kt
 └── StlExporterTest.kt
 ```

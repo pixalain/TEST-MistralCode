@@ -19,7 +19,8 @@ import javax.microedition.khronos.opengles.GL10
 
 class ScanRenderer(
     private val activity: Activity,
-    private val listener: Listener
+    private val listener: Listener,
+    initialSnapshot: MeshSnapshot? = null
 ) : GLSurfaceView.Renderer {
     interface Listener {
         fun onReady()
@@ -29,6 +30,11 @@ class ScanRenderer(
     }
 
     private val meshBuilder = MeshBuilder()
+
+    init {
+        initialSnapshot?.let(meshBuilder::restore)
+    }
+
     private var session: Session? = null
     private var backgroundRenderer: CameraBackgroundRenderer? = null
     private var pointCloudRenderer: PointCloudRenderer? = null

@@ -9,8 +9,8 @@ class MeshBuilder(
     private val minDepthMeters: Float = 0.35f,
     private val maxDepthMeters: Float = 6f,
     private val maxEdgeMeters: Float = 0.35f,
-    private val maxVertices: Int = 200_000,
-    private val maxTriangles: Int = 400_000
+    private val maxVertices: Int = MeshLimits.MAX_VERTICES,
+    private val maxTriangles: Int = MeshLimits.MAX_TRIANGLES
 ) {
     private data class VoxelKey(val x: Int, val y: Int, val z: Int)
     private data class TriangleKey(val a: Int, val b: Int, val c: Int)
@@ -132,9 +132,43 @@ class MeshBuilder(
 
     @Synchronized
     fun snapshot(): MeshSnapshot = MeshSnapshot(
-        vertices.copyOf(vertexCount * 3),
-        triangles.copyOf(triangleCount * 3)
+        vertices = vertices.copyOf(vertexCount * 3),
+        triangles = triangles.copyOf(triangleCount * 3),
+        frameCount = capturedFrames
     )
+
+    @Synchronized
+    fun restore(snapshot: MeshSnapshot) {
+        validateSnapshot(snapshot)
+        clear()
+        ensureVertexCapacity(snapshot.vertexCount)
+        ensureTriangleCapacity(snapshot.triangleCount)
+        snapshot.vertices.copyInto(vertices)
+        snapshot.triangles.copyInto(triangles)
+        for (index in 0 until snapshot.vertexCount) {
+            val offset = index * 3
+            val key = voxelKey(
+                snapshot.vertices[offset],
+                snapshot.vertices[offset + 1],
+                snapshot.vertices[offset + 2]
+            )
+            if (!vertexLookup.containsKey(key)) {
+                vertexLookup[key] = index
+            }
+        }
+        for (offset in snapshot.triangles.indices step 3) {
+            triangleKeys.add(
+                orderedTriangleKey(
+                    snapshot.triangles[offset],
+                    snapshot.triangles[offset + 1],
+                    snapshot.triangles[offset + 2]
+                )
+            )
+        }
+        vertexCount = snapshot.vertexCount
+        triangleCount = snapshot.triangleCount
+        capturedFrames = snapshot.frameCount
+    }
 
     @Synchronized
     fun vertexSnapshot(): FloatArray = vertices.copyOf(vertexCount * 3)
@@ -149,16 +183,12 @@ class MeshBuilder(
     }
 
     private fun findOrCreateVertex(x: Float, y: Float, z: Float): Int {
-        val key = VoxelKey(
-            floor(x / voxelSizeMeters).toInt(),
-            floor(y / voxelSizeMeters).toInt(),
-            floor(z / voxelSizeMeters).toInt()
-        )
+        val key = voxelKey(x, y, z)
         vertexLookup[key]?.let { return it }
         if (vertexCount >= maxVertices) {
             return -1
         }
-        ensureVertexCapacity()
+        ensureVertexCapacity(vertexCount + 1)
         val index = vertexCount
         val offset = index * 3
         vertices[offset] = x
@@ -169,21 +199,33 @@ class MeshBuilder(
         return index
     }
 
-    private fun ensureVertexCapacity() {
-        val requiredSize = (vertexCount + 1) * 3
+    private fun voxelKey(x: Float, y: Float, z: Float): VoxelKey = VoxelKey(
+        floor(x / voxelSizeMeters).toInt(),
+        floor(y / voxelSizeMeters).toInt(),
+        floor(z / voxelSizeMeters).toInt()
+    )
+
+    private fun ensureVertexCapacity(requiredVertices: Int) {
+        val requiredSize = requiredVertices * 3
         if (requiredSize <= vertices.size) {
             return
         }
-        val newSize = min(vertices.size * 2, maxVertices * 3)
+        var newSize = vertices.size
+        while (newSize < requiredSize) {
+            newSize = min(newSize * 2, maxVertices * 3)
+        }
         vertices = vertices.copyOf(newSize)
     }
 
-    private fun ensureTriangleCapacity() {
-        val requiredSize = (triangleCount + 1) * 3
+    private fun ensureTriangleCapacity(requiredTriangles: Int) {
+        val requiredSize = requiredTriangles * 3
         if (requiredSize <= triangles.size) {
             return
         }
-        val newSize = min(triangles.size * 2, maxTriangles * 3)
+        var newSize = triangles.size
+        while (newSize < requiredSize) {
+            newSize = min(newSize * 2, maxTriangles * 3)
+        }
         triangles = triangles.copyOf(newSize)
     }
 
@@ -211,10 +253,7 @@ class MeshBuilder(
         if (a == b || b == c || a == c || triangleCount >= maxTriangles) {
             return
         }
-        val minimum = min(a, min(b, c))
-        val maximum = max(a, max(b, c))
-        val middle = a + b + c - minimum - maximum
-        if (!triangleKeys.add(TriangleKey(minimum, middle, maximum))) {
+        if (!triangleKeys.add(orderedTriangleKey(a, b, c))) {
             return
         }
 
@@ -235,12 +274,55 @@ class MeshBuilder(
             return
         }
 
-        ensureTriangleCapacity()
+        ensureTriangleCapacity(triangleCount + 1)
         val offset = triangleCount * 3
         triangles[offset] = a
         triangles[offset + 1] = b
         triangles[offset + 2] = c
         triangleCount++
+    }
+
+    private fun orderedTriangleKey(a: Int, b: Int, c: Int): TriangleKey {
+        val minimum = min(a, min(b, c))
+        val maximum = max(a, max(b, c))
+        val middle = a + b + c - minimum - maximum
+        return TriangleKey(minimum, middle, maximum)
+    }
+
+    private fun validateSnapshot(snapshot: MeshSnapshot) {
+        require(snapshot.vertexCount <= maxVertices)
+        require(snapshot.triangleCount <= maxTriangles)
+        require(snapshot.frameCount <= MeshLimits.MAX_FRAMES)
+        for (vertex in snapshot.vertices) {
+            require(vertex.isFinite())
+        }
+        val keys = HashSet<TriangleKey>()
+        for (offset in snapshot.triangles.indices step 3) {
+            val a = snapshot.triangles[offset]
+            val b = snapshot.triangles[offset + 1]
+            val c = snapshot.triangles[offset + 2]
+            require(a >= 0 && b >= 0 && c >= 0)
+            require(a < snapshot.vertexCount && b < snapshot.vertexCount && c < snapshot.vertexCount)
+            require(a != b && b != c && a != c)
+            require(keys.add(orderedTriangleKey(a, b, c)))
+            require(areaSquared(snapshot.vertices, a, b, c) > 1e-14f)
+        }
+    }
+
+    private fun areaSquared(vertices: FloatArray, a: Int, b: Int, c: Int): Float {
+        val aOffset = a * 3
+        val bOffset = b * 3
+        val cOffset = c * 3
+        val abX = vertices[bOffset] - vertices[aOffset]
+        val abY = vertices[bOffset + 1] - vertices[aOffset + 1]
+        val abZ = vertices[bOffset + 2] - vertices[aOffset + 2]
+        val acX = vertices[cOffset] - vertices[aOffset]
+        val acY = vertices[cOffset + 1] - vertices[aOffset + 1]
+        val acZ = vertices[cOffset + 2] - vertices[aOffset + 2]
+        val normalX = abY * acZ - abZ * acY
+        val normalY = abZ * acX - abX * acZ
+        val normalZ = abX * acY - abY * acX
+        return normalX * normalX + normalY * normalY + normalZ * normalZ
     }
 
     private fun transformX(matrix: FloatArray, x: Float, y: Float, z: Float): Float =
