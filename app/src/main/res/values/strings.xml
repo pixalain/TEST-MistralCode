@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HOUSE3D</string>
+    <string name="camera_preview_description">Aperçu de la caméra et nuage de points 3D</string>
+    <string name="scan_instructions">Déplacez lentement le téléphone et couvrez les murs sous plusieurs angles. Évitez les surfaces vides, sombres ou brillantes.</string>
+    <string name="record">Numériser</string>
+    <string name="stop">Arrêter</string>
+    <string name="export">Exporter STL</string>
+    <string name="reset">Effacer</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm_reset">Effacer</string>
+    <string name="reset_dialog_title">Effacer le scan ?</string>
+    <string name="reset_dialog_message">Les points et les triangles capturés seront définitivement supprimés.</string>
+    <string name="stats_format">%1$s · %2$s · %3$s</string>
+    <string name="status_permission">Autorisation caméra requise</string>
+    <string name="status_installing_arcore">Vérification de Google Play Services for AR…</string>
+    <string name="status_initializing">Initialisation du scanner 3D…</string>
+    <string name="status_ready">Prêt. Appuyez sur Numériser.</string>
+    <string name="status_recording">Numérisation en cours…</string>
+    <string name="status_tracking_lost">Suivi perdu : visez une zone texturée et bougez lentement.</string>
+    <string name="status_scan_paused">Scan en pause. Vous pouvez continuer ou exporter le STL.</string>
+    <string name="status_paused">Scanner en pause.</string>
+    <string name="status_reset">Nouveau scan prêt.</string>
+    <string name="status_exporting">Génération du fichier STL…</string>
+    <string name="status_export_canceled">Export annulé.</string>
+    <string name="status_export_success">%1$s en millimètres.</string>
+    <string name="export_success_toast">Fichier STL enregistré.</string>
+    <string name="error_camera_permission">L’autorisation caméra est indispensable pour scanner.</string>
+    <string name="error_arcore_declined">Google Play Services for AR est requis pour HOUSE3D.</string>
+    <string name="error_arcore_incompatible">Cet appareil n’est pas compatible avec ARCore.</string>
+    <string name="error_arcore_initialization">Impossible d’initialiser ARCore.</string>
+    <string name="error_depth_unsupported">La capture de profondeur n’est pas compatible avec cet appareil.</string>
+    <string name="error_camera_unavailable">La caméra est indisponible. Fermez les autres applications qui l’utilisent.</string>
+    <string name="error_frame_processing">La capture a été interrompue. Réessayez dans une zone bien éclairée et texturée.</string>
+    <string name="error_export">Impossible d’enregistrer le fichier STL.</string>
+
+    <plurals name="point_count">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="triangle_count">
+        <item quantity="one">%1$d triangle</item>
+        <item quantity="other">%1$d triangles</item>
+    </plurals>
+    <plurals name="frame_count">
+        <item quantity="one">%1$d frame</item>
+        <item quantity="other">%1$d frames</item>
+    </plurals>
+    <plurals name="exported_triangle_count">
+        <item quantity="one">%1$d triangle exporté</item>
+        <item quantity="other">%1$d triangles exportés</item>
+    </plurals>
+</resources>
